@@ -11,14 +11,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.routina.app.core.Store
+import com.routina.app.core.tr
 
 @Composable
 fun HistoryScreen(onBack: () -> Unit) {
     val log by Store.log.collectAsState()
     Column(Modifier.fillMaxSize()) {
-        TopBar("سجل التنفيذ", onBack)
+        TopBar(tr("History", "سجل التنفيذ"), onBack)
         LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (log.isEmpty()) item { Text("لم يُنفَّذ أي روتين بعد.", color = Muted) }
+            if (log.isEmpty()) item { Text(tr("Nothing has run yet.", "لم يُنفَّذ أي روتين بعد."), color = Muted) }
             items(log) {
                 Text(it, Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Card).padding(14.dp))
             }

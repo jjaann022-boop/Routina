@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.routina.app.core.Store
+import com.routina.app.core.TriggerType
 
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -13,7 +14,7 @@ class AlarmReceiver : BroadcastReceiver() {
         // A routine with no days runs once, then switches itself off.
         if (routine.days.isEmpty()) Store.save(context, routine.copy(enabled = false))
         else Scheduler.schedule(context, routine)
-        RunnerService.start(context, id)
+        RunnerService.start(context, id, manual = false)
     }
 }
 
@@ -29,5 +30,6 @@ class SystemReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action in handled) Scheduler.rescheduleAll(context)
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED) Events.fire(context, TriggerType.BOOT)
     }
 }

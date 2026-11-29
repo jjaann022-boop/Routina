@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.routina.app.core.tr
 
 @Composable
 fun IconBadge(icon: ImageVector, color: Int) {
@@ -34,7 +35,7 @@ fun TopBar(title: String, onBack: () -> Unit, actions: @Composable RowScope.() -
         Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IconButton(onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "رجوع") }
+        IconButton(onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, tr("Back", "رجوع")) }
         Text(title, Modifier.weight(1f), fontSize = 20.sp, fontWeight = FontWeight.Bold)
         actions()
     }

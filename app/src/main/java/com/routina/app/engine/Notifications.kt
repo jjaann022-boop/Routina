@@ -9,6 +9,7 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import com.routina.app.MainActivity
 import com.routina.app.R
+import com.routina.app.core.tr
 
 object Notifications {
     private const val RUNNING = "running"
@@ -18,10 +19,10 @@ object Notifications {
 
     private fun channels(c: Context) {
         manager(c).createNotificationChannel(
-            NotificationChannel(RUNNING, "تنفيذ الروتينات", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(RUNNING, tr("Running routines", "تنفيذ الروتينات"), NotificationManager.IMPORTANCE_LOW)
         )
         manager(c).createNotificationChannel(
-            NotificationChannel(ALERTS, "التنبيهات", NotificationManager.IMPORTANCE_HIGH)
+            NotificationChannel(ALERTS, tr("Alerts", "التنبيهات"), NotificationManager.IMPORTANCE_HIGH)
         )
     }
 
@@ -37,10 +38,10 @@ object Notifications {
         )
         return NotificationCompat.Builder(c, RUNNING)
             .setSmallIcon(R.drawable.ic_bolt)
-            .setContentTitle("روتينا")
+            .setContentTitle(tr("Routina", "روتينا"))
             .setContentText(text)
             .setOngoing(true)
-            .addAction(0, "إيقاف", stop)
+            .addAction(0, tr("Stop", "إيقاف"), stop)
             .build()
     }
 

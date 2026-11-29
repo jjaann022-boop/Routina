@@ -23,7 +23,10 @@ object Store {
         val p = prefs(c)
         state.value = runCatching {
             val array = JSONArray(p.getString("routines", "[]"))
-            List(array.length()) { fromJson(array.getJSONObject(it)) }
+            // One unreadable entry must not wipe the others.
+            (0 until array.length()).mapNotNull {
+                runCatching { fromJson(array.getJSONObject(it)) }.getOrNull()
+            }
         }.getOrDefault(emptyList())
         logState.value = p.getString("log", "").orEmpty().split("\n").filter { it.isNotBlank() }
         loaded = true
@@ -69,7 +72,11 @@ object Store {
     private fun toJson(r: Routine) = JSONObject()
         .put("id", r.id).put("name", r.name).put("enabled", r.enabled)
         .put("trigger", r.trigger.name).put("hour", r.hour).put("minute", r.minute)
+        .put("triggerValue", r.triggerValue).put("triggerLabel", r.triggerLabel)
         .put("days", JSONArray(r.days.sorted())).put("color", r.color)
+        .put("conditions", JSONArray().also { a ->
+            r.conditions.forEach { a.put(JSONObject().put("type", it.type.name).put("value", it.value)) }
+        })
         .put("steps", JSONArray().also { a ->
             r.steps.forEach {
                 a.put(JSONObject().put("type", it.type.name).put("value", it.value).put("label", it.label))
@@ -79,6 +86,8 @@ object Store {
     private fun fromJson(o: JSONObject): Routine {
         val days = o.getJSONArray("days")
         val steps = o.getJSONArray("steps")
+        // Missing in routines saved by version 1.0.
+        val conditions = o.optJSONArray("conditions") ?: JSONArray()
         return Routine(
             id = o.getString("id"),
             name = o.getString("name"),
@@ -88,6 +97,12 @@ object Store {
             minute = o.getInt("minute"),
             days = List(days.length()) { days.getInt(it) }.toSet(),
             color = o.optInt("color"),
+            triggerValue = o.optString("triggerValue"),
+            triggerLabel = o.optString("triggerLabel"),
+            conditions = List(conditions.length()) {
+                val c = conditions.getJSONObject(it)
+                Condition(ConditionType.valueOf(c.getString("type")), c.optString("value"))
+            },
             steps = List(steps.length()) {
                 val s = steps.getJSONObject(it)
                 Step(ActionType.valueOf(s.getString("type")), s.optString("value"), s.optString("label"))

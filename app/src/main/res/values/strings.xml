@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">روتينا</string>
-    <string name="accessibility_description">تستخدمها روتينا لضغط الأزرار (مثل «تثبيت») أثناء تنفيذ روتيناتك فقط، ولمعرفة وصل الشاحن وفصله. لا يتم حفظ أو إرسال أي شيء من محتوى الشاشة.</string>
+    <string name="app_name">Routina</string>
+    <string name="accessibility_description">Routina uses this to tap, type and swipe while your routines run, to notice which app is in front for app triggers, and to watch events such as the charger, Wi-Fi and Bluetooth. Screen content is never saved or sent.</string>
 </resources>

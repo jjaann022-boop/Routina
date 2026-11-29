@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">روتينا</string>
+    <string name="accessibility_description">تستخدمها روتينا للضغط والكتابة والسحب أثناء تنفيذ روتيناتك، ولمعرفة التطبيق المفتوح لمشغّلات التطبيقات، ولمراقبة أحداث مثل الشاحن والواي فاي والبلوتوث. لا يتم حفظ أو إرسال محتوى الشاشة.</string>
+</resources>
